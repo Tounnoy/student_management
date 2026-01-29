@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Hệ Thống Quản Lý Sinh Viên</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- LOGIN -->
+<div class="container" id="loginBox">
+  <h2>Đăng nhập Admin</h2>
+  <input type="text" id="username" placeholder="Tài khoản">
+  <input type="password" id="password" placeholder="Mật khẩu">
+  <button onclick="login()">Đăng nhập</button>
+  <p><i>Tài khoản: admin | Mật khẩu: 123</i></p>
+</div>
+
+<!-- MAIN APP -->
+<div class="container hidden" id="mainApp">
+  <h1>HỆ THỐNG QUẢN LÝ SINH VIÊN</h1>
+
+  <h3>Thêm / Sửa sinh viên</h3>
+  <input type="text" id="maSV" placeholder="Mã SV">
+  <input type="text" id="tenSV" placeholder="Họ tên">
+  <input type="text" id="lop" placeholder="Lớp">
+  <input type="number" id="diem" placeholder="Điểm">
+  <button onclick="addOrUpdate()">Lưu</button>
+
+  <h3>Tìm kiếm & Lọc</h3>
+  <input type="text" id="search" placeholder="Tìm theo tên" onkeyup="render()">
+  <input type="text" id="filterClass" placeholder="Lọc theo lớp" onkeyup="render()">
+
+  <div class="stats" id="stats"></div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Mã SV</th>
+        <th>Họ tên</th>
+        <th>Lớp</th>
+        <th>Điểm</th>
+        <th>Xếp loại</th>
+        <th>Hành động</th>
+      </tr>
+    </thead>
+    <tbody id="studentTable"></tbody>
+  </table>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
